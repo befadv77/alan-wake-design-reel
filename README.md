@@ -1,6 +1,8 @@
-# Alan Wake Design Reel + Design Portfolio
+# DP// DARK PLACE PRESS — Alan Wake 2 Design Identity (DP-665)
 
-Daily design-concept posts by [@malsookism](https://www.instagram.com/malsookism/) — Blender renders, Penpot carousel slides, Remotion kinetic-type reels. Twice daily, 09:00 + 18:00 WIB. Posters use topic-invented fictional terms; no account branding on the artwork itself.
+The design identity extracted from Alan Wake 2 for the motion reel — not the reel itself. Two realities / two palettes (Bright Falls fog, lake blue, sunset amber vs Dark Place neon red/green, wet asphalt), Anton/Oswald/Special Elite/Space Mono type system, manuscript + case-board + flashlight motifs, components, voice, and motion rules (kinetic type, read-time holds). Fictional terms only; no account branding on artwork.
+
+Daily design-concept posts by [@malsookism](https://www.instagram.com/malsookism/), twice daily 09:00 + 18:00 WIB.
 
 **Live site:** https://befadv77.github.io/alan-wake-design-reel/
 **Design system:** https://github.com/befadv77/malsookism-design · https://befadv77.github.io/malsookism-design/
