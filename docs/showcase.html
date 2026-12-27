@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DP// Dark Place Press — Alan Wake Design System Showcase</title>
+<meta name="description" content="Dribbble-style showcase of the DP// Dark Place Press design identity: palette, type, manuscript, case board, neon, flashlight and motion system.">
+<style>
+@font-face{font-family:Anton;src:url(assets/fonts/Anton.ttf);font-display:swap}
+@font-face{font-family:Oswald;src:url(assets/fonts/Oswald.ttf);font-display:swap}
+@font-face{font-family:'Special Elite';src:url(assets/fonts/SpecialElite.ttf);font-display:swap}
+@font-face{font-family:'Space Mono';src:url(assets/fonts/SpaceMono.ttf);font-display:swap}
+:root{--bg:#f4f4f5;--surface:#fff;--ink:#111417;--muted:#5c6468;--line:#e2ded2;--red:#e02318;--green:#0c7a4d;--neon:#19e68c;--amber:#c97e1e;--blue:#3a6ea5;--paper:#e8e2d4;--dark:#07090b;--radius:18px;--shadow:0 1px 2px rgba(17,20,23,.05),0 12px 32px -12px rgba(17,20,23,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Oswald,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(244,244,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:auto;padding:14px 28px;display:flex;align-items:center;gap:28px}
+.logo{font-family:Anton;font-size:22px;letter-spacing:.02em;text-decoration:none}.logo b{color:var(--red);font-weight:400}
+.topnav{display:flex;gap:22px;font-size:15px;font-weight:500}.topnav a{text-decoration:none;color:#343a3e}.topnav a:hover{color:var(--red)}
+.topbar .spacer{flex:1}.concept{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+main{max-width:1240px;margin:auto;padding:0 28px 96px}
+.designer{display:flex;align-items:center;gap:20px;padding:44px 0 8px;flex-wrap:wrap}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--surface);box-shadow:var(--shadow)}
+.designer h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0;font-weight:600;letter-spacing:-.01em}
+.designer .role{color:var(--muted);font-size:17px;margin-top:4px}
+.designer .actions{margin-left:auto;display:flex;gap:10px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 20px;font-weight:600;font-size:15px;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.btn:hover{border-color:#b9b3a2}
+.intro{max-width:760px;font-size:19px;color:#343a3e;margin:18px 0 0}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 6px}
+.stat b{display:block;font-size:24px;font-weight:600}.stat span{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:26px 0 22px;position:sticky;top:57px;z-index:15;background:var(--bg)}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;color:#343a3e;transition:background .18s,color .18s,border-color .18s}
+.chip:hover{border-color:#b9b3a2}.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+.shot{background:none;border:0;padding:0;text-align:left;width:100%}
+.thumb{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow);transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s}
+.shot:hover .thumb,.shot:focus-visible .thumb{transform:translateY(-6px);box-shadow:0 2px 4px rgba(17,20,23,.06),0 24px 44px -16px rgba(17,20,23,.32)}
+.thumb .scene{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column}
+.meta{display:flex;align-items:baseline;gap:10px;padding:14px 4px 0}
+.meta h2{font-size:17px;font-weight:600;margin:0;line-height:1.3}
+.meta .counts{margin-left:auto;display:flex;gap:14px;color:var(--muted);font-size:14px;white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:7px 4px 0}
+.tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4a5154;background:#ece8db;border-radius:999px;padding:3px 9px}
+.hidden{display:none}
+/* --- shot scenes --- */
+.s-hero{background:var(--dark);color:var(--paper)}
+.s-hero .mark{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;color:#9aa5a8}
+.s-hero .big{font-family:Anton;font-size:clamp(44px,4.6vw,64px);line-height:.9;text-transform:uppercase;margin:auto 0}
+.s-hero .big .red{color:#ff2a1e;text-shadow:0 0 16px rgba(255,42,30,.8),0 0 52px rgba(255,42,30,.45);animation:flicker 4.2s infinite}
+@keyframes flicker{0%,91%,94%,100%{opacity:1}92%{opacity:.35}93%{opacity:.8}96%{opacity:.55}}
+.s-hero .foot{font-family:'Special Elite',monospace;font-size:15px;color:#c8cfd1}
+.s-hero:after{content:"";position:absolute;width:300px;height:300px;right:-110px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(232,163,61,.3),transparent 68%)}
+.s-split{padding:0!important;flex-direction:row!important}
+.s-split>div{flex:1;padding:24px;display:flex;flex-direction:column}
+.s-split .bf{background:linear-gradient(165deg,#46545c,#222b30 60%,#3a2a18);color:var(--paper)}
+.s-split .dp{background:linear-gradient(165deg,#1c0d13,#071410 65%,#030405);color:var(--paper);text-align:right;align-items:flex-end}
+.s-split h3{font-family:Anton;font-size:34px;line-height:.95;margin:auto 0 10px;text-transform:uppercase;font-weight:400}
+.s-split .dp h3{color:#ff2a1e}.s-split p{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;margin:0;color:#d6d2c4}
+.s-palette{background:var(--surface)}
+.s-palette .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.s-palette .sw{border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em}
+.s-type{background:var(--paper);color:#17130d}
+.s-type .aa{font-family:Anton;font-size:92px;line-height:.9}
+.s-type .line{border-top:1px solid #c9c0a8;padding:9px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.s-type .line small{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;color:#6b6250}
+.s-type .os{font-size:20px;text-transform:uppercase;letter-spacing:.05em}.s-type .el{font-family:'Special Elite',monospace;font-size:17px}
+.s-manuscript{background:#ddd5bf;align-items:center;justify-content:center}
+.s-manuscript .page{background:#f2ecdc;color:#241d12;width:82%;padding:24px 24px 18px;transform:rotate(-2deg);box-shadow:12px 12px 0 rgba(224,35,24,.85);font-family:'Special Elite',monospace}
+.s-manuscript .page b{font-size:19px;line-height:1.45;font-weight:400;display:block}
+.s-manuscript .page span{display:block;margin-top:12px;font-size:13px;color:#6b6250}
+.s-manuscript .cursor{display:inline-block;width:9px;height:17px;background:var(--red);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.s-board{background:#232c31;color:var(--paper)}
+.s-board .string{position:absolute;left:-6%;right:-6%;top:44%;height:3px;background:#ff2a1e;transform:rotate(-8deg)}
+.s-board .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:auto 0;position:relative}
+.s-board .clue{background:#f2ecdc;color:#241d12;border-radius:4px;padding:14px;font-size:14px;transform:rotate(-2deg)}
+.s-board .clue:nth-child(2){transform:rotate(2deg) translateY(14px)}
+.s-board .clue i{display:block;width:13px;height:13px;border-radius:50%;background:#e02318;margin:-20px auto 8px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.s-board .clue b{font-family:Anton;font-weight:400;letter-spacing:.03em;display:block;font-size:16px}
+.s-neon{background:#030405;align-items:center;justify-content:center;text-align:center}
+.s-neon .sign{font-family:Anton;font-size:clamp(38px,4vw,54px);line-height:1;color:var(--neon);text-shadow:0 0 16px rgba(25,230,140,.9),0 0 54px rgba(25,230,140,.5);text-transform:uppercase}
+.s-neon .sign .red{color:#ff2a1e;text-shadow:0 0 16px rgba(255,42,30,.9),0 0 54px rgba(255,42,30,.5)}
+.s-neon p{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:#9aa5a8;margin:16px 0 0}
+.s-flash{background:var(--dark);color:var(--paper);justify-content:center}
+.s-flash:before{content:"";position:absolute;width:340px;height:340px;right:-70px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(245,200,120,.5),rgba(232,163,61,.16) 45%,transparent 70%)}
+.s-flash .big{font-family:Anton;font-size:clamp(34px,3.6vw,48px);line-height:.98;text-transform:uppercase;position:relative}
+.s-flash .big em{font-style:normal;color:#e8a33d}
+.s-flash p{font-family:'Special Elite',monospace;position:relative;color:#d6d2c4;margin:14px 0 0}
+.s-motion{background:#10151a;color:var(--paper)}
+.s-motion .frames{display:flex;gap:10px;flex:1;align-items:stretch}
+.s-motion .fr{flex:1;border:1px solid #2c383d;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-family:Anton;font-size:19px;line-height:1.05;text-transform:uppercase}
+.s-motion .fr small{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:#9aa5a8;margin-bottom:auto}
+.s-motion .fr.live{border-color:#e8a33d;color:#e8a33d}
+.s-motion .rule{font-family:'Space Mono',monospace;font-size:12px;color:#c8cfd1;margin-top:14px}
+.s-comp{background:var(--surface)}
+.s-comp .row{display:flex;gap:10px;flex:1}
+.s-comp .cell{flex:1;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.s-comp .cell small{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.s-comp .btn-demo{background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;text-align:center}
+.s-comp .chip-demo{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;text-align:center}
+.s-comp .bar{height:10px;border-radius:5px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:28px 0 0;color:var(--muted);font-size:15px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{font-weight:600}
+/* lightbox */
+dialog{border:0;padding:0;border-radius:22px;max-width:min(920px,94vw);width:920px;background:var(--surface);color:var(--ink);box-shadow:0 32px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,12,14,.72);backdrop-filter:blur(4px)}
+.lb-head{display:flex;align-items:center;gap:14px;padding:20px 26px 0}
+.lb-head img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.lb-head h2{font-size:22px;margin:0;line-height:1.2}.lb-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.lb-close{margin-left:auto;border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:50%;font-size:18px;line-height:1}
+.lb-stage{margin:20px 26px 0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/10}
+.lb-stage .scene{position:absolute;inset:0;padding:34px;display:flex;flex-direction:column}
+.lb-body{padding:20px 26px 28px}.lb-body p{font-size:17px;color:#343a3e;max-width:680px;margin:0 0 14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.topnav{display:none}main,.topbar-in{padding-left:18px;padding-right:18px}.designer .actions{margin-left:0}.filters{top:53px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="index.html">DP<b>//</b></a>
+<nav class="topnav" aria-label="Primary"><a href="index.html">Identity</a><a href="showcase.html" aria-current="page">Showcase</a><a href="https://github.com/befadv77/alan-wake-design-reel">Source</a></nav>
+<span class="spacer"></span><span class="concept">Concept showcase</span>
+</div></header>
+<main>
+<section class="designer">
+<img class="avatar" src="assets/avatar.png" alt="malsookism profile avatar, Marathon Runner illustration">
+<div><h1>Dark Place Press — Alan Wake design system</h1>
+<p class="role">by malsookism · game design systems, Blender renders &amp; motion reels</p></div>
+<div class="actions"><a class="btn" href="index.html">Identity system</a><a class="btn primary" href="https://www.instagram.com/malsookism/">Follow</a></div>
+</section>
+<p class="intro">A fictional publishing identity extracted from Alan Wake 2 for motion: two realities, two palettes, manuscript type, case-board deduction, neon signage and light as the interface. Every shot below is rendered in CSS from the system itself.</p>
+<div class="stats">
+<div class="stat"><b>10</b><span>system shots</span></div>
+<div class="stat"><b>8</b><span>palette colours</span></div>
+<div class="stat"><b>4</b><span>typefaces</span></div>
+<div class="stat"><b>DP-665</b><span>codename</span></div>
+</div>
+
+<div class="filters" role="group" aria-label="Filter shots">
+<button class="chip" data-filter="all" aria-pressed="true">All shots</button>
+<button class="chip" data-filter="palette" aria-pressed="false">Palette</button>
+<button class="chip" data-filter="type" aria-pressed="false">Type</button>
+<button class="chip" data-filter="motifs" aria-pressed="false">Motifs</button>
+<button class="chip" data-filter="motion" aria-pressed="false">Motion</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer><span>DP// DARK PLACE PRESS · DP-665 · Original design-identity study inspired by Alan Wake 2 — not official art or affiliation. Like/view counts are concept placeholders.</span>
+<a href="index.html">Identity</a><a href="https://github.com/befadv77/alan-wake-design-reel">GitHub</a><a href="https://www.threads.com/@malsookism">Threads</a></footer>
+</main>
+
+<dialog id="lightbox" aria-labelledby="lb-title">
+<div class="lb-head"><img src="assets/avatar.png" alt="">
+<div><h2 id="lb-title"></h2><p id="lb-sub"></p></div>
+<button class="lb-close" id="lb-close" aria-label="Close detail">✕</button></div>
+<div class="lb-stage" id="lb-stage"></div>
+<div class="lb-body"><p id="lb-desc"></p><div class="tags" id="lb-tags"></div></div>
+</dialog>
+
+<script>
+const SHOTS=[
+{cat:'motifs',title:'Title treatment — Dark Place Press',likes:'1.2k',views:'18k',tags:['anton','neon','cover'],desc:'Stacked Anton, cropped by the frame, one word neon-lit and flickering. The mark DP// and codename DP-665 sit in tracked mono small print — corporate confidence over a nightmare.',
+scene:`<div class="scene s-hero" data-impeccable-ignore="dark-glow"><span class="mark">DP// · DP-665 · ROOM 665</span><div class="big">Dark<br><span class="red" data-impeccable-ignore="dark-glow">Place</span><br>Press</div><span class="foot">The story edits the street.</span></div>`},
+{cat:'palette',title:'Two realities, two palettes',likes:'986',views:'14k',tags:['bright falls','dark place','split'],desc:'The identity never mixes its worlds carelessly. Bright Falls is evidence — fog, lake blue, sunset amber. The Dark Place is authorship — wet asphalt, neon red, signal green. Each layout picks a side and lets the other bleed in through light.',
+scene:`<div class="scene s-split"><div class="bf"><h3>Bright<br>Falls</h3><p>FOG · LAKE BLUE<br>SUNSET AMBER · PAPER</p></div><div class="dp"><h3>Dark<br>Place</h3><p>NEON RED · GREEN<br>WET ASPHALT · BLACK</p></div></div>`},
+{cat:'palette',title:'Palette — eight colours, one accent',likes:'842',views:'11k',tags:['swatches','hex','system'],desc:'Black and paper carry the system. Red is danger and authorship, green is signal, amber is lamplight, blue is the lake. One neon accent per frame, never two competing.',
+scene:`<div class="scene s-palette"><div class="rows">
+<div class="sw" style="background:#07090b;color:#e8e2d4">INK<br>#07090B</div>
+<div class="sw" style="background:#e8e2d4;color:#17130d">PAPER<br>#E8E2D4</div>
+<div class="sw" style="background:#ff2a1e;color:#fff">NEON RED<br>#FF2A1E</div>
+<div class="sw" style="background:#19e68c;color:#06351f">SIGNAL GREEN<br>#19E68C</div>
+<div class="sw" style="background:#3a6ea5;color:#fff">LAKE BLUE<br>#3A6EA5</div>
+<div class="sw" style="background:#e8a33d;color:#3a2403">LAMP AMBER<br>#E8A33D</div>
+</div></div>`},
+{cat:'type',title:'Type system — four voices',likes:'1.1k',views:'16k',tags:['anton','oswald','special elite'],desc:'Anton shouts the title. Oswald runs the interface. Special Elite writes the manuscript. Space Mono files the small print. Four voices, never interchangeable.',
+scene:`<div class="scene s-type"><div class="aa">Aa</div>
+<div class="line"><span class="os">Mind Place — Plot Board</span><small>OSWALD · UI</small></div>
+<div class="line"><span class="el">Burn the darkness off.</span><small>SPECIAL ELITE</small></div>
+<div class="line"><span style="font-family:'Space Mono',monospace;letter-spacing:.2em;font-size:13px">DP-665 · PAGE 01</span><small>SPACE MONO</small></div></div>`},
+{cat:'motifs',title:'Manuscript card',likes:'764',views:'9.8k',tags:['typewriter','paper','foreshadow'],desc:'Typewritten pages that foreshadow the scene. Off-white paper, uneven ink, red block cursor, hard red offset shadow. The draft knows first.',
+scene:`<div class="scene s-manuscript"><div class="page"><b>The writer had been here before. The street remembered, even if he pretended not to.<span class="cursor"></span></b><span>MANUSCRIPT · PAGE 665 · DO NOT TRUST THE DRAFT</span></div></div>`},
+{cat:'motifs',title:'Case board — deduction, physical',likes:'903',views:'12k',tags:['mind place','pins','red string'],desc:'Pins, photographs and red string. Saga’s Mind Place turns a menu into a room you can touch — the interface as evidence wall.',
+scene:`<div class="scene s-board"><div class="string"></div><div class="cards">
+<div class="clue"><i></i><b>NIGHTINGALE</b>Heart removed. Ritual pattern?</div>
+<div class="clue"><i></i><b>CAULDRON LAKE</b>Pages wash ashore. Author missing.</div>
+</div></div>`},
+{cat:'motifs',title:'Neon sign — Noir York City',likes:'1.4k',views:'21k',tags:['neon','signage','rain'],desc:'Red for threat, green for signal. Flicker is punctuation, never decoration — a sign that stutters is telling you the draft is unstable.',
+scene:`<div class="scene s-neon" data-impeccable-ignore="dark-glow"><div class="sign">Noir <span class="red" data-impeccable-ignore="dark-glow">York</span><br>City</div><p>CALDERA ST · ROOM 665 · VACANCY</p></div>`},
+{cat:'motion',title:'Flashlight — light is the interface',likes:'1.3k',views:'19k',tags:['flashlight','reveal','amber'],desc:'A cone of amber light reveals text and burns darkness off surfaces. Light is not illumination here — it is editing. The sweep settles on the words and stays lit through the read.',
+scene:`<div class="scene s-flash"><div class="big">Light is<br><em>the</em> interface.</div><p>Burn the darkness off. Then read what remains.</p></div>`},
+{cat:'motion',title:'Motion rules — read-time holds',likes:'688',views:'8.4k',tags:['kinetic type','timing','reels'],desc:'Words land one at a time, heavy and stacked. Every reveal completes, then holds for reading — at least max(1.5s, words ÷ 2.5) — before the cut. No scene leaves mid-sentence.',
+scene:`<div class="scene s-motion"><div class="frames">
+<div class="fr"><small>REVEAL</small>Burn the</div>
+<div class="fr"><small>REVEAL</small>darkness off.</div>
+<div class="fr live"><small>HOLD 3.7S</small>Then read.</div>
+</div><div class="rule">HOLD ≥ MAX(1.5S, WORDS ÷ 2.5) · CUT AFTER READING</div></div>`},,
+{cat:'type',title:'Components — building blocks',likes:'571',views:'7.2k',tags:['ui','buttons','chips'],desc:'The system at component scale: pill actions, tracked mono chips, flat colour bars. Square corners in artwork, soft corners in interface — the gallery chrome stays quiet so the shots can be loud.',
+scene:`<div class="scene s-comp"><div class="row"><div class="cell"><small>Action</small><div class="btn-demo">Follow</div><div class="chip-demo">DP-665</div><div class="chip-demo">Room 665</div></div><div class="cell"><small>Colour bars</small><div class="bar" style="background:#ff2a1e"></div><div class="bar" style="background:#19e68c"></div><div class="bar" style="background:#e8a33d"></div><div class="bar" style="background:#3a6ea5"></div></div></div></div>`},
+];
+const grid=document.getElementById('grid');
+SHOTS.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='shot';b.dataset.cat=s.cat;b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML=`<div class="thumb">${s.scene}</div>
+  <div class="meta"><h2>${s.title}</h2><span class="counts"><span aria-label="concept likes">♥ ${s.likes}</span><span aria-label="concept views">◉ ${s.views}</span></span></div>
+  <div class="tags">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+  b.addEventListener('click',()=>openShot(i));
+  grid.appendChild(b);
+});
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+    chip.setAttribute('aria-pressed','true');
+    const f=chip.dataset.filter;
+    document.querySelectorAll('.shot').forEach(el=>{
+      el.classList.toggle('hidden',f!=='all'&&el.dataset.cat!==f);
+    });
+  });
+});
+const dlg=document.getElementById('lightbox');
+function openShot(i){
+  const s=SHOTS[i];
+  document.getElementById('lb-title').textContent=s.title;
+  document.getElementById('lb-sub').textContent='malsookism · DP// Dark Place Press · concept shot';
+  document.getElementById('lb-stage').innerHTML=s.scene;
+  document.getElementById('lb-desc').textContent=s.desc;
+  document.getElementById('lb-tags').innerHTML=s.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  dlg.showModal();
+}
+document.getElementById('lb-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script></body></html>
