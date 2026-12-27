@@ -9,26 +9,24 @@
 @font-face{font-family:'Space Mono';src:url(assets/fonts/SpaceMono.ttf)}
 :root{--ink:#07090b;--paper:#e8e2d4;--red:#ff2a1e;--green:#19e68c;--blue:#3a6ea5;--amber:#e8a33d;--fog:#9aa5a8;--panel:#10151a;--line:#2c383d}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:Oswald,system-ui,sans-serif;line-height:1.55}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(105deg,transparent 0 46px,rgba(232,226,212,.045) 46px 47px,transparent 47px 92px)}
 a{color:var(--green)}main{max-width:1120px;margin:auto;padding:0 22px 90px;position:relative}
 nav{display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog)}
 .hero{padding:70px 0 54px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(232,163,61,.28),rgba(232,163,61,.08) 42%,transparent 68%)}
-.eyebrow{font-family:'Space Mono',monospace;letter-spacing:.3em;color:var(--green);font-size:13px}
 h1{font-family:Anton;font-size:clamp(72px,14vw,176px);line-height:.88;margin:18px 0;text-transform:uppercase}
 h1 .red{color:var(--red);text-shadow:0 0 18px rgba(255,42,30,.75),0 0 64px rgba(255,42,30,.4);animation:flicker 4.2s infinite}
 @keyframes flicker{0%,91%,94%,100%{opacity:1}92%{opacity:.35}93%{opacity:.8}96%{opacity:.55}}
 .lede{font-family:'Special Elite',monospace;font-size:clamp(19px,3vw,27px);max-width:760px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chip{border:1px solid var(--line);padding:8px 12px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em}
 section{padding:58px 0 8px}h2{font-family:Anton;font-size:clamp(42px,7vw,76px);line-height:.95;margin:0 0 12px;text-transform:uppercase}
-.kicker{font-family:'Space Mono',monospace;color:var(--amber);letter-spacing:.28em;font-size:12px}.sub{color:#c8cfd1;max-width:760px;font-size:18px}
+.sub{color:#c8cfd1;max-width:760px;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
 .card{background:var(--panel);border:1px solid var(--line);padding:22px;position:relative}
 .card h3{font-family:Anton;font-size:30px;margin:0 0 8px}.card p{color:#c8cfd1;margin:0}
 .split{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border:1px solid var(--line)}
 .half{padding:34px;min-height:340px}.half h3{font-family:Anton;font-size:64px;line-height:.92;margin:0}
 .bright{background:linear-gradient(160deg,#2c383d,#1a2126 55%,#241a12)}.dark{background:linear-gradient(160deg,#160b10,#071410 60%,#030405);text-align:right}
-.dark h3{color:var(--red);text-shadow:0 0 28px rgba(255,42,30,.55)}
+.dark h3{color:var(--red)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
 .swatch{border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--paper);font:inherit;padding:0;background:var(--panel)}
 .swatch i{display:block;height:92px}.swatch span{display:block;padding:10px 12px;font-family:'Space Mono',monospace;font-size:12px}
@@ -37,8 +35,8 @@ section{padding:58px 0 8px}h2{font-family:Anton;font-size:clamp(42px,7vw,76px);l
 .elite{font-family:'Special Elite',monospace;font-size:clamp(20px,3.4vw,32px)}.mono{font-family:'Space Mono',monospace;letter-spacing:.22em}
 .manuscript{background:var(--paper);color:#17130d;transform:rotate(-1deg);box-shadow:14px 14px 0 rgba(255,42,30,.75)}
 .manuscript p{color:#332b20;font-family:'Special Elite',monospace}
-.board{background:#1a2126;overflow:hidden}.board:before{content:"";position:absolute;left:-10%;right:-10%;top:48%;height:3px;background:var(--red);transform:rotate(-7deg);box-shadow:0 0 12px rgba(255,42,30,.7)}
-.pin{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);margin-bottom:16px;position:relative;z-index:1}
+.board{background:#1a2126;overflow:hidden}.board:before{content:"";position:absolute;left:-10%;right:-10%;top:48%;height:3px;background:var(--red);transform:rotate(-7deg)}
+.pin{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 2px 6px rgba(0,0,0,.55);margin-bottom:16px;position:relative;z-index:1}
 .neon{background:#030405;text-align:center}.neon h3{color:var(--green);font-size:52px;text-shadow:0 0 16px var(--green),0 0 54px rgba(25,230,140,.55)}
 table{width:100%;border-collapse:collapse;margin-top:24px}td,th{border:1px solid var(--line);padding:14px;text-align:left;vertical-align:top}th{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;color:var(--amber)}
 .voice{font-family:'Special Elite',monospace;font-size:clamp(22px,4vw,38px);line-height:1.35}
@@ -48,31 +46,30 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:28px;color:v
 </style></head><body><main>
 <nav><span>DP// Dark Place Press</span><span>Identity system · DP-665</span></nav>
 <header class="hero">
-<div class="eyebrow">ALAN WAKE 2 · DESIGN IDENTITY · EXTRACTED FOR MOTION</div>
-<h1>Dark<br><span class="red">Place</span><br>Press</h1>
-<p class="lede">The story edits the street. A fictional publishing identity built from two realities: a fogged lake town written in daylight, and a neon noir city rewritten after dark.</p>
+<h1 data-impeccable-ignore="dark-glow">Dark<br><span class="red">Place</span><br>Press</h1>
+<p class="lede">The story edits the street. An Alan Wake 2 design identity, extracted for motion: a fictional publishing identity built from two realities: a fogged lake town written in daylight, and a neon noir city rewritten after dark.</p>
 <div class="meta"><span class="chip">MARK · DP//</span><span class="chip">CODENAME · DP-665</span><span class="chip">SERIES · DARK PLACE PRESS</span><span class="chip">ROOM 665</span></div>
 </header>
-<section><div class="kicker">01 · CORE IDEA</div><h2>Two realities.<br>Two palettes.</h2>
+<section><h2>Two realities.<br>Two palettes.</h2>
 <p class="sub">The identity never mixes its worlds carelessly. Bright Falls is evidence: fog, lake blue, sunset amber, paper. The Dark Place is authorship: wet asphalt, neon red, signal green, black. Every layout chooses a side — then lets the other side bleed in through light.</p>
 <div class="split"><div class="half bright"><h3>BRIGHT<br>FALLS</h3><p class="mono">FOG · LAKE BLUE<br>SUNSET AMBER · PAPER</p><p>The investigated world. Case files, manuscript pages, town signage, dusk over water.</p></div>
 <div class="half dark"><h3>DARK<br>PLACE</h3><p class="mono" style="color:var(--green)">NEON RED · GREEN<br>WET ASPHALT · BLACK</p><p>The written world. Noir York City, hotel corridors, subway echoes, signs that flicker with intent.</p></div></div></section>
-<section><div class="kicker">02 · COLOUR</div><h2>Palette</h2><p class="sub">Tap a swatch to copy its hex. Black and paper carry the system; red is danger/authorship, green is signal, amber is lamplight, blue is the lake.</p>
+<section><h2>Palette</h2><p class="sub">Tap a swatch to copy its hex. Black and paper carry the system; red is danger/authorship, green is signal, amber is lamplight, blue is the lake.</p>
 <div class="swatches" id="swatches"></div></section>
-<section><div class="kicker">03 · TYPOGRAPHY</div><h2>Type system</h2>
+<section><h2>Type system</h2>
 <div class="spec"><small>ANTON · DISPLAY / TITLE TREATMENT</small><div class="anton">LIGHT IS<br>THE INTERFACE.</div></div>
 <div class="spec"><small>OSWALD · UI / CONDENSED GROTESQUE</small><div class="oswald">Mind Place — Writer’s Room — Plot Board</div></div>
 <div class="spec"><small>SPECIAL ELITE · MANUSCRIPT / TYPEWRITER</small><div class="elite">Burn the darkness off.<br>Then read what remains.</div></div>
 <div class="spec"><small>SPACE MONO · LABELS / SMALL PRINT</small><div class="mono">DP-665 · ROOM 665 · PAGE 01 · DO NOT TRUST THE DRAFT</div></div></section>
-<section><div class="kicker">04 · MOTIFS</div><h2>Recurring devices</h2><div class="grid">
-<article class="card manuscript"><h3>Manuscript page</h3><p>Typewritten pages that foreshadow the scene. Off-white paper, uneven ink, red cursor. The draft knows first.</p></article>
+<section><h2>Recurring devices</h2><div class="grid">
+<article class="card manuscript" data-impeccable-ignore="hard-offset-shadow"><h3>Manuscript page</h3><p>Typewritten pages that foreshadow the scene. Off-white paper, uneven ink, red cursor. The draft knows first.</p></article>
 <article class="card board"><div class="pin"></div><h3>Case board</h3><p>Pins, photographs, red string. Deduction made physical — Saga’s Mind Place as an interface you can touch.</p></article>
-<article class="card neon"><h3>NOIR YORK</h3><p>Neon signage in rain. Red for threat, green for signal. Flicker is punctuation, never decoration.</p></article>
+<article class="card neon" data-impeccable-ignore="dark-glow"><h3>NOIR YORK</h3><p>Neon signage in rain. Red for threat, green for signal. Flicker is punctuation, never decoration.</p></article>
 <article class="card"><h3>Flashlight sweep</h3><p>A cone of amber light reveals text and burns darkness off surfaces. Light is not illumination here — it is editing.</p></article>
 <article class="card"><h3>Rain / wet asphalt</h3><p>Diagonal rain streaks, reflective streets, newspapers stuck to pavement. Every surface remembers the weather.</p></article>
 <article class="card"><h3>Plot board</h3><p>Scene cards rearranged to rewrite the room. Change the outline, change the architecture.</p></article>
 </div></section>
-<section><div class="kicker">05 · COMPONENTS</div><h2>Building blocks</h2>
+<section><h2>Building blocks</h2>
 <table><tr><th>Component</th><th>Construction</th><th>Use</th></tr>
 <tr><td>Title treatment</td><td>Anton, stacked, cropped by frame, one word neon-lit</td><td>Covers, scene titles, end cards</td></tr>
 <tr><td>Manuscript card</td><td>Paper field, Special Elite, slight rotation, red offset shadow</td><td>Quotes, foreshadowing, captions</td></tr>
@@ -80,16 +77,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:28px;color:v
 <tr><td>Neon sign</td><td>Anton on black, red/green glow, controlled flicker</td><td>Place names, chapter markers</td></tr>
 <tr><td>Swatch strip</td><td>Flat colour blocks, mono hex labels</td><td>Palette reveals, system pages</td></tr>
 <tr><td>Small print</td><td>Space Mono, tracked out, fog grey</td><td>Codenames, page numbers, credits</td></tr></table></section>
-<section><div class="kicker">06 · VOICE</div><h2>How it speaks</h2>
+<section><h2>How it speaks</h2>
 <p class="voice">“The story edits the street.”<br>“Burn the darkness off. Then read what remains.”<br>“It’s not a loop. It’s a spiral.”</p>
 <p class="sub">Short declarative lines. Noir certainty, then one sentence that undermines it. Never explain the darkness; describe what the light does to it.</p></section>
-<section><div class="kicker">07 · MOTION RULES</div><h2>Motion identity</h2><div class="grid">
+<section><h2>Motion identity</h2><div class="grid">
 <article class="card"><h3>Kinetic type</h3><p>Words land one at a time, heavy and stacked. Neon words flicker on arrival, then hold steady.</p></article>
 <article class="card"><h3>Typewriter reveal</h3><p>Manuscript lines type at reading pace with a red block cursor. The page writes itself — slowly enough to follow.</p></article>
 <article class="card"><h3>Read-time holds</h3><p>Every reveal completes, then holds: at least max(1.5s, words ÷ 2.5) before the cut. No scene leaves mid-sentence.</p></article>
 <article class="card"><h3>Light sweep</h3><p>The flashlight cone travels, settles on the text, and stays lit through the hold. It never exits before reading ends.</p></article>
 </div></section>
-<section><div class="kicker">08 · DO / DON’T</div><h2>Guardrails</h2>
+<section><h2>Guardrails</h2>
 <table><tr><th>Do</th><th>Don’t</th></tr>
 <tr><td>Pick a reality per layout; bleed the other in via light</td><td>Mix fog palette and neon palette at equal strength</td></tr>
 <tr><td>One neon accent per frame</td><td>Rainbow glow, gradients, glassmorphism</td></tr>
